@@ -1,0 +1,7 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "navigationLinks": {
+    "Pyodide documentation": "https://docs.sourceacademy.org/torch/pyodide/",
+    "GitHub": "https://github.com/source-academy/torch"
+  }
+}

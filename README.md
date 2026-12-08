@@ -9,6 +9,8 @@ This project reimplements core parts of PyTorch while trying to keep the codebas
 
 Using Pyodide, we can run Python code in the browser. Using `pyodide_bridge.py` in a way similar to `examples/pyodide/` we can run PyTorch-like code in the browser.
 
+Documentation: the TypeScript API at <https://docs.sourceacademy.org/torch/>, and the Python (Pyodide) version that Source Academy runs at <https://docs.sourceacademy.org/torch/pyodide/>.
+
 ## Notable differences with PyTorch
 
 - This library exposes extra information for debuggers and visualizers to catch, as seen in `events` in [`src/util.ts`](src/util.ts). It is similar to hooks in PyTorch.
