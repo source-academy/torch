@@ -41,20 +41,32 @@ jobs:
             [ -d "examples" ] && cp -rL examples docs/examples
             [ -d "examples" ] && cp -rL examples docs/media/examples
 
-        - uses: actions/upload-pages-artifact@v4
+        - uses: actions/upload-artifact@v7
+          if: github.event_name == 'push' && github.ref == 'refs/heads/main'
           with:
-            path: './docs'
+            name: docs
+            path: docs
 
+  # The API documentation is served at https://docs.sourceacademy.org/torch/. That site is the repository
+  # source-academy/docs.sourceacademy.org; each source repository publishes into a folder of its own with the
+  # deploy key, and keep_files leaves the other folders alone (see source-academy/docs, .github/workflows/deploy.yml).
   deploy-docs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      contents: read
     needs: test
     steps:
-      - uses: actions/deploy-pages@v5
-        id: deployment
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs
+          path: docs
+      - name: Publish to docs.sourceacademy.org (/torch)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.DOCS_DEPLOY_SSH_KEY }}
+          publish_dir: docs
+          external_repository: source-academy/docs.sourceacademy.org
+          publish_branch: master
+          destination_dir: torch
+          keep_files: true
