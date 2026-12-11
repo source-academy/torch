@@ -4,6 +4,7 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 0 # version updates come from Renovate; Dependabot is kept for security updates only
     groups:
       all-updates:
         patterns:
