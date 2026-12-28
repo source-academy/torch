@@ -82,5 +82,8 @@
     "typescript-eslint": "^8.46.0",
     "vite": "^7.3.2",
     "vite-plugin-dts": "^4.5.4"
+  },
+  "resolutions": {
+    "shell-quote": "^1.11.0"
   }
 }
