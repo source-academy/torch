@@ -1,7 +1,7 @@
 import { loadPyodide } from 'pyodide';
 import * as torch from '@sourceacademy/torch';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'fs';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import path from 'path';
 
 const PY_DIR = './py';
@@ -50,8 +50,13 @@ async function cmdGen() {
   for (const file of files) {
     const name = path.basename(file, '.py');
     try {
-      const output = execSync(
-        `python3 -c "import torch, builtins; exec(open('${PY_DIR}/${file}').read(), {'torch': torch, '__builtins__': builtins})"`,
+      const output = execFileSync(
+        'python3',
+        [
+          '-c',
+          "import sys, torch, builtins; exec(open(sys.argv[1]).read(), {'torch': torch, '__builtins__': builtins})",
+          `${PY_DIR}/${file}`,
+        ],
         { encoding: 'utf8' }
       );
       writeFileSync(path.join(CACHE_DIR, `${name}.out`), output);
